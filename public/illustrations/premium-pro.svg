@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#F6F5F0"/>
+  <!-- Soft sage organic backdrop -->
+  <circle cx="320" cy="205" r="150" fill="#E8F0EC"/>
+  <circle cx="495" cy="115" r="70" fill="#356854" fill-opacity="0.08"/>
+  <circle cx="140" cy="295" r="65" fill="#C88A55" fill-opacity="0.1"/>
+  <!-- Floating Academic Card (left) -->
+  <rect x="64" y="88" width="166" height="106" rx="16" fill="#FCFBF8" stroke="#222926" stroke-opacity="0.14" stroke-width="2"/>
+  <circle cx="94" cy="118" r="12" fill="#E8F0EC"/>
+  <path d="M89 118 L93 122 L100 114" stroke="#356854" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="116" y="111" width="90" height="8" rx="4" fill="#222926" fill-opacity="0.75"/>
+  <rect x="116" y="125" width="60" height="6" rx="3" fill="#222926" fill-opacity="0.22"/>
+  <rect x="82" y="152" width="130" height="10" rx="5" fill="#EAEBE3"/>
+  <rect x="82" y="152" width="96" height="10" rx="5" fill="#356854"/>
+  <!-- Floating Audio/Focus Card (right) -->
+  <rect x="416" y="218" width="164" height="102" rx="16" fill="#FCFBF8" stroke="#222926" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="442" y="266" width="8" height="24" rx="4" fill="#356854" fill-opacity="0.45"/>
+  <rect x="458" y="250" width="8" height="40" rx="4" fill="#356854"/>
+  <rect x="474" y="258" width="8" height="32" rx="4" fill="#356854" fill-opacity="0.7"/>
+  <rect x="490" y="244" width="8" height="46" rx="4" fill="#356854"/>
+  <rect x="506" y="260" width="8" height="30" rx="4" fill="#356854" fill-opacity="0.6"/>
+  <rect x="522" y="254" width="8" height="36" rx="4" fill="#C88A55"/>
+  <rect x="538" y="268" width="8" height="22" rx="4" fill="#356854" fill-opacity="0.4"/>
+  <!-- Midtrans Shield Badge (top right) -->
+  <rect x="430" y="72" width="138" height="48" rx="12" fill="#0F2C4C"/>
+  <circle cx="456" cy="96" r="11" fill="#4ECDC4" fill-opacity="0.2"/>
+  <path d="M451 96 L455 100 L462 92" stroke="#4ECDC4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="476" y="88" width="70" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="476" y="100" width="46" height="5" rx="2.5" fill="#4ECDC4" fill-opacity="0.8"/>
+  <!-- Center Mimi Cat Mascot with Scholarly Glasses -->
+  <ellipse cx="320" cy="285" rx="74" ry="52" fill="#F3D6B3" stroke="#222926" stroke-width="2.6"/>
+  <circle cx="320" cy="195" r="62" fill="#F3D6B3" stroke="#222926" stroke-width="2.6"/>
+  <!-- Ears -->
+  <polygon points="270,158 278,116 306,144" fill="#F3D6B3" stroke="#222926" stroke-width="2.6" stroke-linejoin="round"/>
+  <polygon points="334,144 362,116 370,158" fill="#F3D6B3" stroke="#222926" stroke-width="2.6" stroke-linejoin="round"/>
+  <polygon points="279,152 283,129 299,145" fill="#E8B49A"/>
+  <polygon points="341,145 357,129 361,152" fill="#E8B49A"/>
+  <!-- Round Glasses -->
+  <circle cx="298" cy="194" r="17" fill="#FCFBF8" fill-opacity="0.55" stroke="#356854" stroke-width="3"/>
+  <circle cx="342" cy="194" r="17" fill="#FCFBF8" fill-opacity="0.55" stroke="#356854" stroke-width="3"/>
+  <line x1="315" y1="194" x2="325" y2="194" stroke="#356854" stroke-width="3"/>
+  <!-- Eyes & Smile -->
+  <circle cx="298" cy="194" r="4" fill="#222926"/>
+  <circle cx="342" cy="194" r="4" fill="#222926"/>
+  <path d="M312 212 Q320 219 328 212" stroke="#222926" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <!-- Eucalyptus scarf / collar -->
+  <path d="M276 244 Q320 264 364 244" stroke="#356854" stroke-width="10" stroke-linecap="round"/>
+  <!-- Sparkles -->
+  <path d="M235 128 L239 116 L243 128 L255 132 L243 136 L239 148 L235 136 L223 132 Z" fill="#C88A55"/>
+  <path d="M402 150 L405 142 L408 150 L416 153 L408 156 L405 164 L402 156 L394 153 Z" fill="#356854"/>
+</svg>

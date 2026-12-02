@@ -6,6 +6,14 @@ export default {
   ],
   theme: {
     extend: {
+      fontSize: {
+        // Upgraded readable scale so no text feels tiny on laptop/projector screens
+        xs: ["0.8125rem", { lineHeight: "1.45" }], // 13px (was 12px)
+        sm: ["0.9375rem", { lineHeight: "1.55" }], // 15px (was 14px)
+        base: ["1rem", { lineHeight: "1.6" }],     // 16px
+        lg: ["1.125rem", { lineHeight: "1.5" }],   // 18px
+        xl: ["1.3125rem", { lineHeight: "1.4" }],  // 21px
+      },
       colors: {
         // Warm Oat & Eucalyptus Neutral Ramp (low-glare, soothing for reading)
         paper: {

@@ -13,8 +13,8 @@
     color: #222926;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     font-weight: 400;
-    font-size: 14px;
-    line-height: 1.55;
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -56,19 +56,19 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 h-9 px-4 rounded-lg bg-accent text-paper-card text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-accent-hover active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-accent text-paper-card text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-accent-hover active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 h-9 px-4 rounded-lg bg-paper-raised border border-line text-ink text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-paper-hover active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-paper-raised border border-line text-ink text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-paper-hover active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 h-9 px-3 rounded-lg text-ink-secondary text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-paper-raised hover:text-ink active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 h-10 px-3 rounded-lg text-ink-secondary text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-paper-raised hover:text-ink active:scale-[0.98];
   }
 
   .input-field {
-    @apply w-full h-9 px-3 rounded-lg bg-paper-card border border-line-strong text-sm text-ink placeholder:text-ink-muted transition-colors duration-150 ease-unslop focus:outline-none focus:border-accent;
+    @apply w-full h-10 px-3.5 rounded-lg bg-paper-card border border-line-strong text-sm text-ink placeholder:text-ink-muted transition-colors duration-150 ease-unslop focus:outline-none focus:border-accent;
   }
 
   .tabular {

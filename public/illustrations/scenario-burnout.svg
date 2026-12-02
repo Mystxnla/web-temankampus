@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#EFEFE8"/>
+  <!-- Soft window light beam -->
+  <rect x="380" y="34" width="210" height="220" rx="18" fill="#FCFBF8" stroke="#222926" stroke-opacity="0.12" stroke-width="2"/>
+  <line x1="485" y1="34" x2="485" y2="254" stroke="#222926" stroke-opacity="0.1" stroke-width="2"/>
+  <line x1="380" y1="144" x2="590" y2="144" stroke="#222926" stroke-opacity="0.1" stroke-width="2"/>
+  <!-- Warm sun / moon glow inside window -->
+  <circle cx="535" cy="92" r="28" fill="#E8F0EC"/>
+  <circle cx="535" cy="92" r="18" fill="#C88A55" fill-opacity="0.35"/>
+  <!-- Soft breeze waves -->
+  <path d="M340 120 C385 105, 425 135, 470 118" stroke="#356854" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+  <path d="M310 150 C360 135, 405 162, 455 148" stroke="#356854" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/>
+  <!-- Desk surface -->
+  <rect x="0" y="290" width="640" height="110" fill="#E2E4DA"/>
+  <line x1="0" y1="290" x2="640" y2="290" stroke="#222926" stroke-opacity="0.12" stroke-width="2"/>
+  <!-- Breathing aura circle (4-7-8) -->
+  <circle cx="190" cy="170" r="96" fill="#E8F0EC"/>
+  <circle cx="190" cy="170" r="68" fill="#356854" fill-opacity="0.14"/>
+  <circle cx="190" cy="170" r="42" fill="#356854" fill-opacity="0.22"/>
+  <circle cx="190" cy="170" r="18" fill="#356854"/>
+  <!-- Eucalyptus sprig -->
+  <path d="M90 290 C95 240, 108 198, 122 162" stroke="#356854" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="90" cy="245" rx="14" ry="8" transform="rotate(-35 90 245)" fill="#356854" fill-opacity="0.7"/>
+  <ellipse cx="116" cy="222" rx="14" ry="8" transform="rotate(25 116 222)" fill="#356854" fill-opacity="0.55"/>
+  <ellipse cx="102" cy="192" rx="13" ry="7.5" transform="rotate(-30 102 192)" fill="#356854" fill-opacity="0.75"/>
+  <ellipse cx="128" cy="176" rx="12" ry="7" transform="rotate(28 128 176)" fill="#356854" fill-opacity="0.6"/>
+  <!-- Warm tea mug -->
+  <rect x="260" y="246" width="66" height="58" rx="12" fill="#FCFBF8" stroke="#222926" stroke-width="2.2"/>
+  <path d="M326 258 C344 258, 344 290, 326 290" stroke="#222926" stroke-width="2.2" fill="none"/>
+  <rect x="272" y="256" width="42" height="10" rx="5" fill="#C88A55" fill-opacity="0.45"/>
+  <!-- Tea steam -->
+  <path d="M282 234 C278 224, 286 216, 282 206" stroke="#356854" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M298 232 C294 220, 302 212, 298 200" stroke="#356854" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Mood journal notebook -->
+  <rect x="378" y="268" width="128" height="36" rx="8" fill="#FCFBF8" stroke="#222926" stroke-width="2"/>
+  <rect x="394" y="278" width="54" height="6" rx="3" fill="#356854" fill-opacity="0.4"/>
+  <rect x="394" y="290" width="84" height="5" rx="2.5" fill="#222926" fill-opacity="0.18"/>
+  <!-- Sleeping minimalist cat Mimi -->
+  <ellipse cx="540" cy="288" rx="46" ry="24" fill="#F3D6B3" stroke="#222926" stroke-width="2.2"/>
+  <circle cx="516" cy="276" r="18" fill="#F3D6B3" stroke="#222926" stroke-width="2.2"/>
+  <polygon points="502,265 508,248 518,260" fill="#F3D6B3" stroke="#222926" stroke-width="2"/>
+  <polygon points="518,260 528,248 532,265" fill="#F3D6B3" stroke="#222926" stroke-width="2"/>
+  <path d="M509 277 Q513 280 517 277" stroke="#222926" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M520 277 Q524 280 528 277" stroke="#222926" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M582 288 C596 286, 602 276, 594 270" stroke="#222926" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+</svg>

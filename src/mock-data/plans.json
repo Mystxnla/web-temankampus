@@ -31,10 +31,10 @@
       "id": "pro_monthly",
       "name": "TemanKampus Pro Bulanan",
       "tagline": "Dukungan lengkap produktivitas akademik & kesehatan mental tanpa batasan kuota.",
-      "price": 19000,
-      "priceFormatted": "Rp 19.000",
+      "price": 15000,
+      "priceFormatted": "Rp 15.000",
       "billingCycle": "per bulan",
-      "popular": false,
+      "popular": true,
       "badge": "Rekomendasi Bulanan",
       "features": [
         "Semua fitur Paket Bebas Mahasiswa",
@@ -47,18 +47,18 @@
         "Dukungan prioritas tim TemanKampus"
       ],
       "unavailableFeatures": [],
-      "ctaText": "Pilih Pro Bulanan",
+      "ctaText": "Bayar via Midtrans — Rp 15.000",
       "isCurrent": false
     },
     {
       "id": "pro_semester",
       "name": "Paket Satu Semester",
       "tagline": "Tarif hemat untuk pendampingan penuh satu semester aktif perkuliahan (6 bulan).",
-      "price": 49000,
-      "priceFormatted": "Rp 49.000",
-      "billingCycle": "per 6 bulan (Rp 8.100/bln)",
+      "price": 45000,
+      "priceFormatted": "Rp 45.000",
+      "billingCycle": "per 6 bulan (Rp 7.500/bln)",
       "popular": false,
-      "badge": "Hemat 57%",
+      "badge": "Hemat 50%",
       "features": [
         "Seluruh keuntungan fitur TemanKampus Pro",
         "Masa aktif 6 bulan penuh (satu semester akademik)",
@@ -66,31 +66,86 @@
         "Akses panduan pencegahan burnout mahasiswa per semester"
       ],
       "unavailableFeatures": [],
-      "ctaText": "Pilih Paket Semester",
+      "ctaText": "Bayar via Midtrans — Rp 45.000",
       "isCurrent": false
     }
   ],
   "paymentMethods": [
     {
-      "category": "QRIS Instan",
+      "category": "QRIS Instan (Midtrans)",
       "items": [
-        { "id": "qris", "name": "QRIS (GoPay, OVO, Dana, ShopeePay, BCA, All Bank)", "icon": "qr_code_scanner", "fee": 0 }
+        {
+          "id": "qris",
+          "midtransChannel": "other_qris",
+          "type": "qris",
+          "name": "QRIS (GoPay, OVO, DANA, ShopeePay, Mobile Banking)",
+          "shortName": "QRIS",
+          "fee": 0
+        }
       ]
     },
     {
-      "category": "E-Wallet",
+      "category": "E-Wallet (Midtrans)",
       "items": [
-        { "id": "gopay", "name": "GoPay", "icon": "account_balance_wallet", "fee": 0 },
-        { "id": "shopeepay", "name": "ShopeePay", "icon": "shopping_bag", "fee": 0 },
-        { "id": "dana", "name": "DANA", "icon": "wallet", "fee": 0 }
+        {
+          "id": "gopay",
+          "midtransChannel": "gopay",
+          "type": "ewallet",
+          "name": "GoPay",
+          "shortName": "GoPay",
+          "fee": 0
+        },
+        {
+          "id": "shopeepay",
+          "midtransChannel": "shopeepay",
+          "type": "ewallet",
+          "name": "ShopeePay",
+          "shortName": "ShopeePay",
+          "fee": 0
+        },
+        {
+          "id": "dana",
+          "midtransChannel": "dana",
+          "type": "ewallet",
+          "name": "DANA",
+          "shortName": "DANA",
+          "fee": 0
+        }
       ]
     },
     {
-      "category": "Virtual Account (Transfer Bank)",
+      "category": "Virtual Account Bank (Midtrans)",
       "items": [
-        { "id": "bca_va", "name": "BCA Virtual Account", "icon": "account_balance", "fee": 1000 },
-        { "id": "mandiri_va", "name": "Mandiri Virtual Account", "icon": "account_balance", "fee": 1000 },
-        { "id": "bni_va", "name": "BNI Virtual Account", "icon": "account_balance", "fee": 1000 }
+        {
+          "id": "bca_va",
+          "midtransChannel": "bca_va",
+          "type": "va",
+          "bankCode": "BCA",
+          "vaPrefix": "39012",
+          "name": "BCA Virtual Account",
+          "shortName": "BCA VA",
+          "fee": 1000
+        },
+        {
+          "id": "mandiri_va",
+          "midtransChannel": "echannel",
+          "type": "va",
+          "bankCode": "Mandiri",
+          "vaPrefix": "70012",
+          "name": "Mandiri Virtual Account",
+          "shortName": "Mandiri VA",
+          "fee": 1000
+        },
+        {
+          "id": "bni_va",
+          "midtransChannel": "bni_va",
+          "type": "va",
+          "bankCode": "BNI",
+          "vaPrefix": "88082",
+          "name": "BNI Virtual Account",
+          "shortName": "BNI VA",
+          "fee": 1000
+        }
       ]
     }
   ]
