@@ -9,8 +9,8 @@
   }
 
   body {
-    background-color: #F6F5F0;
-    color: #222926;
+    background-color: #FFFBF2;
+    color: #14213D;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     font-weight: 400;
     font-size: 16px;
@@ -20,7 +20,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #356854;
+    outline: 2px solid #0D47C9;
     outline-offset: 2px;
   }
 }

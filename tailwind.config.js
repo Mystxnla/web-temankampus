@@ -8,62 +8,69 @@ export default {
     extend: {
       fontSize: {
         // Upgraded readable scale so no text feels tiny on laptop/projector screens
-        xs: ["0.8125rem", { lineHeight: "1.45" }], // 13px (was 12px)
-        sm: ["0.9375rem", { lineHeight: "1.55" }], // 15px (was 14px)
+        xs: ["0.8125rem", { lineHeight: "1.45" }], // 13px
+        sm: ["0.9375rem", { lineHeight: "1.55" }], // 15px
         base: ["1rem", { lineHeight: "1.6" }],     // 16px
         lg: ["1.125rem", { lineHeight: "1.5" }],   // 18px
         xl: ["1.3125rem", { lineHeight: "1.4" }],  // 21px
       },
       colors: {
-        // Warm Oat & Eucalyptus Neutral Ramp (low-glare, soothing for reading)
+        // Warm Cream & Cobalt Brand Ramp (inspired by bold playful editorial brand)
         paper: {
-          DEFAULT: "#F6F5F0",
-          sidebar: "#EFEFE8",
-          card: "#FCFBF8",
-          raised: "#EAEBE3",
-          hover: "#E2E4DA",
+          DEFAULT: "#FFFBF2",
+          sidebar: "#F6F1E4",
+          card: "#FFFFFF",
+          raised: "#F3EDE0",
+          hover: "#EAE2D0",
         },
-        // Soft sage sanctuary tint for calming moments (Mimi AI, counseling, breathing)
+        // Soft sky-blue tint for calm highlight surfaces
         calm: {
-          surface: "#E8F0EC",
-          border: "rgba(53, 104, 84, 0.16)",
+          surface: "#EEF3FF",
+          border: "rgba(13, 71, 201, 0.16)",
         },
-        // Warm pine-charcoal ink (softer than harsh pure black)
+        // Deep navy-slate ink (crisp readability on warm cream)
         ink: {
-          DEFAULT: "#222926",
-          secondary: "#4D5853",
-          muted: "#59645F",
+          DEFAULT: "#14213D",
+          secondary: "#3D4B66",
+          muted: "#5B6780",
         },
         line: {
-          DEFAULT: "rgba(34, 41, 38, 0.08)",
-          strong: "rgba(34, 41, 38, 0.15)",
+          DEFAULT: "rgba(20, 33, 61, 0.10)",
+          strong: "rgba(20, 33, 61, 0.18)",
         },
-        // Single Soothing Brand Accent (Deep Sage / Eucalyptus)
+        // Bold Cobalt Blue primary accent
         accent: {
-          DEFAULT: "#356854",
-          hover: "#295342",
-          soft: "rgba(53, 104, 84, 0.09)",
+          DEFAULT: "#0D47C9",
+          hover: "#09369E",
+          soft: "rgba(13, 71, 201, 0.10)",
         },
-        // Toned Semantic Colors (gentle, never alarming)
+        // Cheerful Marigold Yellow secondary pop accent
+        sun: {
+          DEFAULT: "#FDBB2D",
+          hover: "#E8A61B",
+          soft: "#FFF3CF",
+        },
+        // Semantic Colors
         semantic: {
-          positive: "#2E7D5B",
-          "positive-soft": "rgba(46, 125, 91, 0.10)",
-          warning: "#9C6624",
-          "warning-soft": "rgba(156, 102, 36, 0.10)",
-          danger: "#B34A3C",
-          "danger-soft": "rgba(179, 74, 60, 0.09)",
-          info: "#3B6C8C",
-          "info-soft": "rgba(59, 108, 140, 0.09)",
+          positive: "#1D8A5A",
+          "positive-soft": "rgba(29, 138, 90, 0.12)",
+          warning: "#C47F17",
+          "warning-soft": "rgba(196, 127, 23, 0.12)",
+          danger: "#C93B3B",
+          "danger-soft": "rgba(201, 59, 59, 0.10)",
+          info: "#0D47C9",
+          "info-soft": "rgba(13, 71, 201, 0.10)",
         },
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "sans-serif"],
-        serif: ['"Newsreader"', "Georgia", "serif"],
+        display: ['"Fredoka"', '"Plus Jakarta Sans"', "sans-serif"],
+        serif: ['"Fredoka"', '"Plus Jakarta Sans"', "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        subtle: "0 1px 2px rgba(34, 41, 38, 0.04)",
-        float: "0 10px 28px rgba(34, 41, 38, 0.07)",
+        subtle: "0 2px 6px rgba(20, 33, 61, 0.05)",
+        float: "0 12px 30px rgba(13, 71, 201, 0.10)",
       },
       transitionTimingFunction: {
         unslop: "cubic-bezier(0.22, 1, 0.36, 1)",

@@ -18,6 +18,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { usePrivacy } from '../context/PrivacyContext';
 import KucingMascot from '../components/KucingMascot';
+import PeekingMimi from '../components/PeekingMimi';
 import ClinicalDisclaimerBanner from '../components/layout/ClinicalDisclaimerBanner';
 
 const FeatureMicroVisual = ({ type }) => {
@@ -277,112 +278,114 @@ const LandingPage = () => {
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-12 pb-16 lg:pt-16 lg:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-          {/* Left: Copy */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-calm-surface border border-calm-border text-sm font-medium text-accent">
-              <KucingMascot pose="mark" size={20} />
-              <span>Pendamping kuliah & kesehatan mental mahasiswa</span>
-            </div>
-
-            <h1 className="font-serif text-[40px] sm:text-[52px] lg:text-[58px] font-normal leading-[1.08] tracking-[-0.02em] text-ink">
-              Kuliah lebih tenang, tugas tetap teratur
-            </h1>
-
-            <p className="text-base sm:text-lg leading-[1.65] text-ink-secondary max-w-[36rem]">
-              Satu ruang kerja mahasiswa Indonesia untuk menyusun tenggat kuliah, memantau mood harian, menjaga sesi fokus Pomodoro, dan bercerita bersama Mimi AI.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => handleDemoAccess('/dashboard')}
-                className="btn-primary h-12 px-6 text-base"
-              >
-                <span>Mulai tanpa daftar</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleDemoAccess('/mood')}
-                className="btn-secondary h-12 px-6 text-base"
-              >
-                Cek mood hari ini
-              </button>
-            </div>
-
-            <div className="pt-5 border-t border-line flex flex-wrap items-center gap-5 text-sm text-ink-muted">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-accent" strokeWidth={1.75} />
-                Akses langsung tanpa wajib registrasi
+      {/* Hero — Bold Split-Wave Brand Showcase (Cobalt Blue + Marigold Yellow + Warm Cream) */}
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-8 pt-6 pb-16 lg:pt-10 lg:pb-20">
+        <div className="rounded-3xl overflow-hidden border border-line-strong shadow-float bg-paper grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Cobalt Panel with Peeking Mimi + Organic Wave Divider */}
+          <div className="lg:col-span-6 relative bg-accent text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between min-h-[360px] lg:min-h-[460px]">
+            <div className="flex items-center justify-between text-xs font-medium text-white/80">
+              <span>brand TEMANKAMPUS</span>
+              <span className="font-mono px-2.5 py-0.5 rounded-full bg-white/15 text-white">
+                MVP · 2026
               </span>
-              <span className="font-mono text-xs tabular">4 modul terintegrasi</span>
-              <span className="font-mono text-xs tabular">Privat di perangkatmu</span>
             </div>
+
+            <div className="my-6 flex flex-col items-center text-center">
+              <PeekingMimi className="w-52 sm:w-64 -mb-3 relative z-10" eyeColor="#0D47C9" />
+              <div className="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-none text-paper drop-shadow-sm">
+                TemanKampus
+              </div>
+              <p className="mt-3 text-xs sm:text-sm tracking-[0.22em] uppercase text-white/85 font-semibold">
+                AKADEMIK &amp; KESEHATAN MENTAL
+              </p>
+            </div>
+
+            {/* Quick Interactive Preview Chips */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => handleDemoAccess('/tasks')}
+                className="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-medium text-white transition-colors"
+              >
+                3 tugas aktif
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDemoAccess('/focus')}
+                className="px-3.5 py-1.5 rounded-full bg-sun text-ink hover:bg-sun-hover text-xs sm:text-sm font-semibold transition-colors"
+              >
+                25:00 Fokus Pomodoro
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDemoAccess('/curhat')}
+                className="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-medium text-white transition-colors"
+              >
+                Curhat Mimi AI
+              </button>
+            </div>
+
+            {/* Organic Wave Divider on Desktop Right Edge */}
+            <svg
+              viewBox="0 0 60 460"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="hidden lg:block absolute top-0 -right-[1px] h-full w-12 pointer-events-none"
+            >
+              <path
+                d="M60,0 L60,460 L20,460 C55,360 -5,260 28,160 C48,95 10,40 32,0 Z"
+                fill="#FFFBF2"
+              />
+            </svg>
           </div>
 
-          {/* Right: Editorial Illustration + Product Preview */}
-          <div className="lg:col-span-6">
-            <div className="surface-card p-4 sm:p-5 shadow-float space-y-4">
-              {/* Hero Editorial Illustration */}
-              <div className="relative rounded-xl overflow-hidden border border-line bg-paper-raised">
-                <img
-                  src="/illustrations/hero-campus-calm.jpg"
-                  alt="Suasana belajar tenang mahasiswa bersama maskot kucing Mimi TemanKampus"
-                  className="w-full aspect-[16/10] object-cover"
-                />
-                <div className="absolute top-3 left-3 px-3 py-1.5 rounded-lg bg-paper-card/95 backdrop-blur-sm border border-line shadow-subtle flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-semantic-positive" />
-                  <span className="text-xs font-semibold text-ink">Ritme harian terjaga</span>
-                </div>
-                <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-paper-card/95 backdrop-blur-sm border border-line shadow-subtle font-mono text-xs font-medium text-accent tabular">
-                  3 tugas aktif · 25:00 fokus
-                </div>
-              </div>
+          {/* Right Warm Cream Panel with Two-Tone Display Headline */}
+          <div className="lg:col-span-6 p-8 sm:p-10 lg:p-12 flex flex-col justify-between bg-paper relative overflow-hidden">
+            <div className="space-y-5 relative z-10">
+              <p className="text-xs font-bold tracking-[0.2em] uppercase text-accent">
+                PENDAMPING MAHASISWA INDONESIA
+              </p>
 
-              {/* Interactive Mini Widgets */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <h1 className="font-display text-4xl sm:text-[48px] lg:text-[52px] font-bold leading-[1.05] tracking-[-0.02em]">
+                <span className="block text-accent">Kuliah Lebih Tenang</span>
+                <span className="block text-sun">Tugas Tetap Teratur</span>
+              </h1>
+
+              <p className="text-base sm:text-lg leading-[1.65] text-ink-secondary max-w-[32rem]">
+                Satu ruang kerja ceria untuk menyusun tenggat kuliah, memantau mood harian, menjaga sesi fokus Pomodoro, dan bercerita bersama Mimi AI.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => handleDemoAccess('/tasks')}
-                  className="text-left p-3.5 rounded-xl bg-paper-raised/70 border border-line hover:border-line-strong hover:bg-paper-raised transition-colors space-y-1"
+                  onClick={() => handleDemoAccess('/dashboard')}
+                  className="btn-primary h-12 px-6 text-base rounded-xl font-semibold"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs text-ink-muted">Metodologi Penelitian</span>
-                    <span className="font-mono text-xs text-accent font-semibold tabular">
-                      23:59 WIB
-                    </span>
-                  </div>
-                  <p className="text-sm font-semibold text-ink truncate">
-                    Revisi Bab 2: Tinjauan Pustaka
-                  </p>
+                  <span>Mulai tanpa daftar</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={2} />
                 </button>
-
                 <button
                   type="button"
-                  onClick={() => handleDemoAccess('/curhat')}
-                  className="text-left p-3.5 rounded-xl bg-calm-surface border border-calm-border hover:border-accent/40 transition-colors space-y-1"
+                  onClick={() => handleDemoAccess('/mood')}
+                  className="h-12 px-6 text-base rounded-xl font-semibold bg-sun text-ink hover:bg-sun-hover transition-colors inline-flex items-center justify-center gap-2"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-medium text-accent">
-                      Mimi · Ruang curhat
-                    </span>
-                    <span className="text-xs font-semibold text-accent underline underline-offset-2">
-                      Buka
-                    </span>
-                  </div>
-                  <p className="text-sm text-ink-secondary truncate">
-                    Satu langkah kecil hari ini sudah cukup.
-                  </p>
+                  Cek mood hari ini
                 </button>
               </div>
+            </div>
+
+            <div className="mt-8 pt-5 border-t border-line flex flex-wrap items-center gap-4 text-sm text-ink-muted relative z-10">
+              <span className="inline-flex items-center gap-1.5 font-medium text-ink">
+                <ShieldCheck className="w-4 h-4 text-accent" strokeWidth={2} />
+                Gratis tanpa wajib daftar
+              </span>
+              <span className="font-mono text-xs tabular">4 modul terintegrasi</span>
+              <span className="font-mono text-xs tabular">Pro mulai Rp 15k</span>
             </div>
           </div>
         </div>
 
-        <ClinicalDisclaimerBanner className="mt-10" />
+        <ClinicalDisclaimerBanner className="mt-8" />
       </section>
 
       {/* Features */}

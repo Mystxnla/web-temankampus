@@ -12,6 +12,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import plansData from '../mock-data/plans.json';
 import MidtransSnapModal from '../components/payment/MidtransSnapModal';
+import PeekingMimi from '../components/PeekingMimi';
 
 const MIDTRANS_CHANNELS = [
   { label: 'QRIS Instan', icon: QrCode },
@@ -51,38 +52,33 @@ const PremiumPage = () => {
 
   return (
     <div className="space-y-8 max-w-6xl mx-auto">
-      {/* Visual Hero Banner */}
-      <section className="surface-calm p-6 sm:p-8 overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-7 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper-card border border-calm-border text-xs font-medium text-accent">
-              <Sparkles className="w-4 h-4" strokeWidth={1.75} />
+      {/* Bold Cobalt + Marigold Hero Banner with Peeking Mimi */}
+      <section className="rounded-3xl bg-accent text-white px-6 pt-7 pb-0 sm:px-9 sm:pt-9 overflow-hidden shadow-float relative">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div className="lg:col-span-7 space-y-3 pb-7 sm:pb-9">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-xs font-semibold text-white">
+              <Sparkles className="w-4 h-4 text-sun" strokeWidth={2} />
               <span>Tarif khusus mahasiswa · Mulai Rp 7.500 / bulan</span>
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-ink leading-tight">
-              Paket TemanKampus Pro
+            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em] leading-[1.08]">
+              <span className="text-white">TemanKampus Pro </span>
+              <span className="text-sun">Rp 15.000</span>
             </h1>
-            <p className="text-base text-ink-secondary leading-relaxed max-w-2xl">
-              Paket bulanan kini lebih terjangkau hanya <strong className="text-ink">Rp 15.000/bulan</strong>. Nikmati curhat Mimi AI tanpa batas kuota harian, seluruh suara latar ruang fokus, dan ekspor laporan mood PDF.
+            <p className="text-base text-white/90 leading-relaxed max-w-2xl">
+              Paket bulanan kini lebih ramah di kantong mahasiswa. Nikmati curhat Mimi AI tanpa batas kuota harian, seluruh suara latar ruang fokus, dan ekspor laporan mood PDF.
             </p>
-            <div className="pt-1 flex flex-wrap items-center gap-3 text-sm text-ink-secondary">
-              <span className="inline-flex items-center gap-1.5 font-medium text-ink">
-                <ShieldCheck className="w-4 h-4 text-accent" strokeWidth={1.75} />
+            <div className="pt-1 flex flex-wrap items-center gap-3 text-sm text-white/90">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-sun">
+                <ShieldCheck className="w-4 h-4" strokeWidth={2} />
                 Pembayaran instan via Midtrans
               </span>
-              <span className="text-ink-muted">·</span>
-              <span>Aktivasi otomatis tanpa ribet</span>
+              <span className="text-white/50">·</span>
+              <span>QRIS, E-Wallet &amp; Virtual Account</span>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="rounded-xl overflow-hidden border border-calm-border bg-paper-card shadow-subtle">
-              <img
-                src="/illustrations/premium-pro.svg"
-                alt="Ilustrasi TemanKampus Pro bersama maskot Mimi"
-                className="w-full aspect-[16/10] object-cover"
-              />
-            </div>
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <PeekingMimi className="w-60 sm:w-72 -mb-2" eyeColor="#0D47C9" />
           </div>
         </div>
       </section>
