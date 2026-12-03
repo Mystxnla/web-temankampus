@@ -16,6 +16,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { useTasks } from '../context/TaskContext';
+import PageBanner from '../components/layout/PageBanner';
 
 const MONTH_NAMES = [
   'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -216,44 +217,45 @@ const TasksPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-[28px] font-semibold tracking-[-0.02em] text-ink leading-tight">
-            Tugas kuliah
-          </h1>
-          <p className="text-sm text-ink-secondary mt-1">
-            Daftar tugas aktif, prioritas, dan kalender tenggat November 2026
-          </p>
-        </div>
+      {/* Airy Editorial Header Banner */}
+      <PageBanner
+        eyebrow="RITME KULIAH · MANAJEMEN TUGAS"
+        titleLead="Tugas"
+        titleAccent="Kuliah"
+        description="Daftar tugas aktif, prioritas, dan kalender tenggat November 2026"
+        actions={
+          <>
+            <div className="inline-flex p-1 rounded-xl bg-paper-card border border-line">
+              {[
+                { mode: 'list', Icon: List, label: 'Daftar' },
+                { mode: 'calendar', Icon: CalendarIcon, label: 'Kalender' },
+              ].map(({ mode, Icon, label }) => (
+                <button
+                  key={mode}
+                  onClick={() => setViewMode(mode)}
+                  className={`h-8 px-3.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors duration-150 ${
+                    viewMode === mode
+                      ? 'bg-accent text-white shadow-subtle'
+                      : 'text-ink-secondary hover:text-ink'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" strokeWidth={2} />
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
 
-        <div className="flex items-center gap-2.5">
-          <div className="inline-flex p-1 rounded-lg bg-paper-raised border border-line">
-            {[
-              { mode: 'list', Icon: List, label: 'Daftar' },
-              { mode: 'calendar', Icon: CalendarIcon, label: 'Kalender' },
-            ].map(({ mode, Icon, label }) => (
-              <button
-                key={mode}
-                onClick={() => setViewMode(mode)}
-                className={`h-7 px-3 rounded-md text-xs font-medium inline-flex items-center gap-1.5 transition-colors duration-150 ${
-                  viewMode === mode
-                    ? 'bg-paper-card text-ink shadow-subtle'
-                    : 'text-ink-secondary hover:text-ink'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
-                <span>{label}</span>
-              </button>
-            ))}
-          </div>
-
-          <button type="button" onClick={openAddModal} className="btn-primary text-xs h-9">
-            <Plus className="w-4 h-4" strokeWidth={1.5} />
-            <span>Tambah tugas</span>
-          </button>
-        </div>
-      </div>
+            <button
+              type="button"
+              onClick={openAddModal}
+              className="btn-primary h-10 px-4 rounded-xl text-sm font-semibold"
+            >
+              <Plus className="w-4 h-4" strokeWidth={2} />
+              <span>Tambah tugas</span>
+            </button>
+          </>
+        }
+      />
 
       {/* Compact Stats */}
       <section className="grid grid-cols-3 gap-4">

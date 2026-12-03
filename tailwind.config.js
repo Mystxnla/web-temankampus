@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       fontSize: {
-        // Upgraded readable scale so no text feels tiny on laptop/projector screens
+        // Readable scale across laptop & classroom projector
         xs: ["0.8125rem", { lineHeight: "1.45" }], // 13px
         sm: ["0.9375rem", { lineHeight: "1.55" }], // 15px
         base: ["1rem", { lineHeight: "1.6" }],     // 16px
@@ -15,51 +15,62 @@ export default {
         xl: ["1.3125rem", { lineHeight: "1.4" }],  // 21px
       },
       colors: {
-        // Warm Cream & Cobalt Brand Ramp (inspired by bold playful editorial brand)
+        // One cohesive warm-paper neutral ramp (quiet chrome)
         paper: {
-          DEFAULT: "#FFFBF2",
-          sidebar: "#F6F1E4",
+          DEFAULT: "#FAF9F6",
+          sidebar: "#F4F2EC",
           card: "#FFFFFF",
-          raised: "#F3EDE0",
-          hover: "#EAE2D0",
+          raised: "#EFECE4",
+          hover: "#E6E2D8",
         },
-        // Soft sky-blue tint for calm highlight surfaces
+        // Soft tinted surface for subtle callouts
         calm: {
-          surface: "#EEF3FF",
-          border: "rgba(13, 71, 201, 0.16)",
+          surface: "#F2F5FA",
+          border: "rgba(59, 82, 132, 0.14)",
         },
-        // Deep navy-slate ink (crisp readability on warm cream)
+        // Three disciplined text roles
         ink: {
-          DEFAULT: "#14213D",
-          secondary: "#3D4B66",
-          muted: "#5B6780",
+          DEFAULT: "#1E293B",
+          secondary: "#475569",
+          muted: "#64748B",
         },
+        // Quiet hairline borders (8% / 14%)
         line: {
-          DEFAULT: "rgba(20, 33, 61, 0.10)",
-          strong: "rgba(20, 33, 61, 0.18)",
+          DEFAULT: "rgba(30, 41, 59, 0.08)",
+          strong: "rgba(30, 41, 59, 0.14)",
         },
-        // Bold Cobalt Blue primary accent
+        // Single primary UI accent (Muted Indigo)
         accent: {
-          DEFAULT: "#0D47C9",
-          hover: "#09369E",
-          soft: "rgba(13, 71, 201, 0.10)",
+          DEFAULT: "#3B5284",
+          hover: "#2E416A",
+          soft: "rgba(59, 82, 132, 0.08)",
         },
-        // Cheerful Marigold Yellow secondary pop accent
+        // Warm Mimi signature (reserved for Mimi mascot & rare warm highlights)
+        mimi: {
+          DEFAULT: "#C9631A",
+          hover: "#B05413",
+          fur: "#F2994A",
+        },
+        // Kept softly toned for backward compatibility in any existing classes
         sun: {
-          DEFAULT: "#FDBB2D",
-          hover: "#E8A61B",
-          soft: "#FFF3CF",
+          DEFAULT: "#E9B949",
+          hover: "#D8A636",
+          soft: "#FAF4E4",
         },
-        // Semantic Colors
+        peach: {
+          DEFAULT: "#FAF4EC",
+          border: "rgba(201, 99, 26, 0.14)",
+        },
+        // Toned Semantic Colors (carry meaning only)
         semantic: {
-          positive: "#1D8A5A",
-          "positive-soft": "rgba(29, 138, 90, 0.12)",
-          warning: "#C47F17",
-          "warning-soft": "rgba(196, 127, 23, 0.12)",
-          danger: "#C93B3B",
-          "danger-soft": "rgba(201, 59, 59, 0.10)",
-          info: "#0D47C9",
-          "info-soft": "rgba(13, 71, 201, 0.10)",
+          positive: "#2A7D5F",
+          "positive-soft": "rgba(42, 125, 95, 0.10)",
+          warning: "#B07219",
+          "warning-soft": "rgba(176, 114, 25, 0.10)",
+          danger: "#B84242",
+          "danger-soft": "rgba(184, 66, 66, 0.09)",
+          info: "#3B5284",
+          "info-soft": "rgba(59, 82, 132, 0.09)",
         },
       },
       fontFamily: {
@@ -69,8 +80,8 @@ export default {
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        subtle: "0 2px 6px rgba(20, 33, 61, 0.05)",
-        float: "0 12px 30px rgba(13, 71, 201, 0.10)",
+        subtle: "0 1px 2px rgba(30, 41, 59, 0.04)",
+        float: "0 8px 24px rgba(30, 41, 59, 0.07)",
       },
       transitionTimingFunction: {
         unslop: "cubic-bezier(0.22, 1, 0.36, 1)",

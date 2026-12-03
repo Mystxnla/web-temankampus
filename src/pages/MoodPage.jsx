@@ -17,6 +17,7 @@ import { useMood } from '../context/MoodContext';
 import { getMoodMeta } from '../utils/moodIcons';
 import { detectCrisisKeyword } from '../utils/crisisDetection';
 import ClinicalDisclaimerBanner from '../components/layout/ClinicalDisclaimerBanner';
+import PageBanner from '../components/layout/PageBanner';
 
 const REC_ICONS = [Wind, Activity, Headphones];
 
@@ -128,24 +129,22 @@ const MoodPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-[28px] font-semibold tracking-[-0.02em] text-ink leading-tight">
-            Mood tracker
-          </h1>
-          <p className="text-sm text-ink-secondary mt-1">
-            Catat kondisi emosi dan tingkat energi harian untuk mengenali pola beban kuliah
-          </p>
-        </div>
-
-        {hasCheckedInToday && (
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-semantic-positive-soft text-semantic-positive text-xs font-medium self-start sm:self-auto">
-            <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-            <span>Check-in hari ini tersimpan</span>
-          </div>
-        )}
-      </div>
+      {/* Airy Editorial Header Banner */}
+      <PageBanner
+        eyebrow="RUANG TENANG · REFLEKSI EMOSI"
+        titleLead="Mood"
+        titleAccent="Tracker"
+        description="Catat kondisi emosi dan tingkat energi harian untuk mengenali pola beban kuliah"
+        showMimi
+        actions={
+          hasCheckedInToday ? (
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-paper-card border border-line text-semantic-positive text-xs font-semibold shadow-subtle">
+              <CheckCircle2 className="w-4 h-4" strokeWidth={2} />
+              <span>Check-in hari ini tersimpan</span>
+            </div>
+          ) : null
+        }
+      />
 
       {/* Clinical Disclaimer */}
       <ClinicalDisclaimerBanner compact />
@@ -202,7 +201,7 @@ const MoodPage = () => {
                     onClick={() => setSelectedMoodId(opt.id)}
                     className={`h-10 px-3.5 rounded-lg border text-sm font-medium flex items-center gap-2.5 transition-colors duration-150 active:scale-[0.98] ${
                       isSelected
-                        ? 'bg-ink text-paper-card border-ink'
+                        ? 'bg-accent text-white border-accent shadow-subtle'
                         : 'bg-paper text-ink border-line hover:bg-paper-raised'
                     }`}
                   >

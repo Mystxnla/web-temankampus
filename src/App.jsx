@@ -9,6 +9,7 @@ import AppLayout from './components/layout/AppLayout';
 import ProfessionalHelpModal from './components/layout/ProfessionalHelpModal';
 import PrivacyDataModal from './components/layout/PrivacyDataModal';
 import PrivacyConsentBanner from './components/layout/PrivacyConsentBanner';
+import MimiCompanion from './components/MimiCompanion';
 
 import LandingPage from './pages/LandingPage';
 import AuthPage from './pages/AuthPage';
@@ -30,6 +31,7 @@ const GlobalOverlays = () => {
 
   return (
     <>
+      <MimiCompanion />
       <PrivacyConsentBanner />
       <ProfessionalHelpModal isOpen={isHelpModalOpen} onClose={closeHelpModal} />
       <PrivacyDataModal isOpen={isPrivacyModalOpen} onClose={closePrivacyModal} />

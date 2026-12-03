@@ -4,6 +4,7 @@ import { Send, Phone, Trash2, AlertOctagon, ExternalLink } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { hasStorageConsent } from '../context/PrivacyContext';
 import KucingMascot from '../components/KucingMascot';
+import PageBanner from '../components/layout/PageBanner';
 import ClinicalDisclaimerBanner from '../components/layout/ClinicalDisclaimerBanner';
 import { detectCrisisKeyword } from '../utils/crisisDetection';
 import curhatData from '../mock-data/curhat.json';
@@ -163,24 +164,24 @@ const CurhatAIPage = () => {
 
   return (
     <div className="space-y-4 max-w-4xl mx-auto">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl sm:text-[28px] font-semibold tracking-[-0.02em] text-ink leading-tight">
-            Teman curhat Mimi
-          </h1>
-          <p className="text-sm text-ink-secondary mt-1">
-            Ruang bicara privat untuk mengurai tekanan kuliah tanpa menghakimi.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={openHelpModal}
-          className="text-xs font-medium text-accent hover:underline underline-offset-4 self-start sm:self-auto shrink-0"
-        >
-          Layanan bantuan profesional (119)
-        </button>
-      </div>
+      {/* Airy Editorial Header Banner */}
+      <PageBanner
+        eyebrow="RUANG TENANG · PRIVAT"
+        titleLead="Teman Curhat"
+        titleAccent="Mimi"
+        description="Ruang bicara privat untuk mengurai tekanan kuliah tanpa menghakimi."
+        showMimi
+        compact
+        actions={
+          <button
+            type="button"
+            onClick={openHelpModal}
+            className="btn-secondary bg-paper-card h-9 px-3.5 rounded-xl text-xs font-semibold text-accent"
+          >
+            Bantuan profesional (119)
+          </button>
+        }
+      />
 
       <ClinicalDisclaimerBanner compact />
 

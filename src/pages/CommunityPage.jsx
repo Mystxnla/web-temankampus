@@ -16,6 +16,7 @@ import { useAuth } from '../context/AuthContext';
 import { hasStorageConsent } from '../context/PrivacyContext';
 import { detectCrisisKeyword } from '../utils/crisisDetection';
 import ClinicalDisclaimerBanner from '../components/layout/ClinicalDisclaimerBanner';
+import PageBanner from '../components/layout/PageBanner';
 import initialCommunity from '../mock-data/community.json';
 
 const CommunityPage = () => {
@@ -180,25 +181,22 @@ const CommunityPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-[28px] font-semibold tracking-[-0.02em] text-ink leading-tight">
-            Komunitas sebaya
-          </h1>
-          <p className="text-sm text-ink-secondary mt-1">
-            Forum berbagi pengalaman kuliah, skripsi, dan keseimbangan hidup secara suportif
-          </p>
-        </div>
-
-        <button
-          onClick={() => setIsNewPostModalOpen(true)}
-          className="btn-primary text-xs h-9 self-start sm:self-auto"
-        >
-          <Plus className="w-4 h-4" strokeWidth={1.5} />
-          <span>Tulis cerita</span>
-        </button>
-      </div>
+      {/* Airy Editorial Header Banner */}
+      <PageBanner
+        eyebrow="RUANG TENANG · DUKUNGAN SEBAYA"
+        titleLead="Komunitas"
+        titleAccent="Sebaya"
+        description="Forum berbagi pengalaman kuliah, skripsi, dan keseimbangan hidup secara suportif"
+        actions={
+          <button
+            onClick={() => setIsNewPostModalOpen(true)}
+            className="btn-primary h-10 px-4 rounded-xl text-sm font-semibold"
+          >
+            <Plus className="w-4 h-4" strokeWidth={2} />
+            <span>Tulis cerita</span>
+          </button>
+        }
+      />
 
       {/* Search & Categories */}
       <ClinicalDisclaimerBanner compact />
@@ -228,7 +226,7 @@ const CommunityPage = () => {
                 onClick={() => setSelectedCategory(cat)}
                 className={`h-8 px-3 rounded-lg border text-xs font-medium transition-colors duration-150 ${
                   active
-                    ? 'bg-ink text-paper-card border-ink'
+                    ? 'bg-accent text-white border-accent shadow-subtle'
                     : 'bg-paper-card text-ink-secondary border-line hover:bg-paper-raised hover:text-ink'
                 }`}
               >

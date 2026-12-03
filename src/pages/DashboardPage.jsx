@@ -25,6 +25,7 @@ import { detectCrisisKeyword } from '../utils/crisisDetection';
 import { ambientAudio } from '../utils/ambientAudio';
 import communityData from '../mock-data/community.json';
 import KucingMascot from '../components/KucingMascot';
+import PeekingMimi from '../components/PeekingMimi';
 
 const MiniRing = ({ percent = 0, label }) => {
   const clamped = Math.max(0, Math.min(100, percent));
@@ -34,13 +35,13 @@ const MiniRing = ({ percent = 0, label }) => {
   return (
     <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
       <svg viewBox="0 0 48 48" className="w-14 h-14">
-        <circle cx="24" cy="24" r={r} fill="none" stroke="#EAEBE3" strokeWidth="4.5" />
+        <circle cx="24" cy="24" r={r} fill="none" stroke="#EAE2D0" strokeWidth="4.5" />
         <circle
           cx="24"
           cy="24"
           r={r}
           fill="none"
-          stroke="#356854"
+          stroke="#3B5284"
           strokeWidth="4.5"
           strokeDasharray={circ}
           strokeDashoffset={offset}
@@ -200,18 +201,16 @@ const DashboardPage = () => {
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
-      {/* Step 1: Emotion & Calm First */}
-      <section className="surface-calm p-6 sm:p-7 space-y-5">
+      {/* Step 1: Calm Mood Check-in Surface (quiet chrome, crisp hierarchy) */}
+      <section className="surface-card p-6 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="hidden sm:flex w-16 h-16 rounded-2xl bg-paper-card border border-calm-border items-center justify-center shrink-0 shadow-subtle">
-              <KucingMascot pose="happy" size={56} />
-            </div>
-            <div className="space-y-1">
-              <h1 className="text-2xl sm:text-[26px] font-semibold tracking-[-0.02em] text-ink leading-snug">
-                Bagaimana kabarmu hari ini, {firstName}?
+            <KucingMascot pose="mark" size={48} className="hidden sm:inline-flex shrink-0" />
+            <div className="space-y-0.5">
+              <h1 className="font-display text-2xl sm:text-[30px] font-semibold tracking-[-0.02em] text-ink leading-tight">
+                Bagaimana kabarmu hari ini, <span className="text-accent">{firstName}</span>?
               </h1>
-              <p className="text-base text-ink-secondary">
+              <p className="text-sm sm:text-base text-ink-secondary">
                 Ambil jeda sebentar untuk menyapa perasaanmu sebelum masuk ke daftar kuliah.
               </p>
             </div>
@@ -219,9 +218,9 @@ const DashboardPage = () => {
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={triggerBreathingExercise}
-              className="btn-secondary bg-paper-card h-10 px-4 text-sm"
+              className="btn-secondary h-10 px-4 text-sm"
             >
-              <Wind className="w-4 h-4 text-accent" strokeWidth={1.75} />
+              <Wind className="w-4 h-4 text-accent" strokeWidth={1.5} />
               <span>Latihan napas 4-7-8</span>
             </button>
           </div>
@@ -237,15 +236,15 @@ const DashboardPage = () => {
               <button
                 key={opt.id}
                 onClick={() => handleMoodSelect(opt.id)}
-                className={`h-11 px-3.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-colors duration-150 active:scale-[0.98] ${
+                className={`h-11 px-3.5 rounded-xl border text-sm font-medium flex items-center gap-2.5 transition-colors duration-150 active:scale-[0.98] ${
                   isSelected
-                    ? 'bg-accent text-paper-card border-accent shadow-subtle'
-                    : 'bg-paper-card text-ink border-calm-border hover:bg-paper'
+                    ? 'bg-accent text-white border-accent shadow-subtle'
+                    : 'bg-paper text-ink border-line hover:border-line-strong hover:bg-paper-raised/60'
                 }`}
               >
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    isSelected ? 'text-paper-card' : 'text-ink-muted'
+                    isSelected ? 'text-white' : 'text-ink-muted'
                   }`}
                   strokeWidth={1.5}
                 />
@@ -257,23 +256,23 @@ const DashboardPage = () => {
 
         {/* Empathetic peer-like response based on selected mood */}
         {activeMoodSupport && (
-          <div className="pt-4 border-t border-calm-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="pt-4 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-sm text-ink-secondary leading-relaxed max-w-2xl">
               {activeMoodSupport}
             </p>
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               {(todayMood?.moodId === 'stres' || todayMood?.moodId === 'lelah') ? (
-                <Link to="/curhat" className="btn-primary h-8 px-3 text-xs">
+                <Link to="/curhat" className="btn-primary h-9 px-3.5 text-sm">
                   Cerita ke Mimi
                 </Link>
               ) : (
-                <Link to="/focus" className="btn-primary h-8 px-3 text-xs">
+                <Link to="/focus" className="btn-primary h-9 px-3.5 text-sm">
                   Mulai fokus 25m
                 </Link>
               )}
               <Link
                 to="/mood"
-                className="btn-secondary bg-paper-card h-8 px-3 text-xs inline-flex items-center gap-1"
+                className="btn-secondary h-9 px-3.5 text-sm inline-flex items-center gap-1"
               >
                 <span>Catat di jurnal</span>
                 <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />

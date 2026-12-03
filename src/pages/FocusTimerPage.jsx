@@ -19,6 +19,7 @@ import { useTasks } from '../context/TaskContext';
 import { useAuth } from '../context/AuthContext';
 import { ambientAudio } from '../utils/ambientAudio';
 import timerData from '../mock-data/timer.json';
+import PageBanner from '../components/layout/PageBanner';
 
 const SOUND_ICONS = {
   rain: CloudRain,
@@ -133,40 +134,36 @@ const FocusTimerPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-[28px] font-semibold tracking-[-0.02em] text-ink leading-tight">
-            Ruang fokus
-          </h1>
-          <p className="text-sm text-ink-secondary mt-1">
-            Sesi belajar Pomodoro terstruktur dengan suara latar pilihan
-          </p>
-        </div>
-
-        {/* Session Progress Indicator */}
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5">
-            {sessionDots.map((status, i) => (
-              <div
-                key={i}
-                className={`w-7 h-7 rounded-md font-mono text-xs font-medium tabular flex items-center justify-center border ${
-                  status === 'done'
-                    ? 'bg-accent text-paper-card border-accent'
-                    : status === 'active'
-                    ? 'bg-paper-card text-accent border-accent'
-                    : 'bg-paper-raised text-ink-muted border-line'
-                }`}
-              >
-                {status === 'done' ? <Check className="w-3.5 h-3.5" strokeWidth={2} /> : i + 1}
-              </div>
-            ))}
+      {/* Airy Editorial Header Banner */}
+      <PageBanner
+        eyebrow="RITME KULIAH · POMODORO"
+        titleLead="Ruang"
+        titleAccent="Fokus"
+        description="Sesi belajar Pomodoro terstruktur dengan suara latar pilihan"
+        actions={
+          <div className="flex items-center gap-2.5 bg-paper-card px-3.5 py-2 rounded-2xl border border-line">
+            <div className="flex items-center gap-1.5">
+              {sessionDots.map((status, i) => (
+                <div
+                  key={i}
+                  className={`w-7 h-7 rounded-lg font-mono text-xs font-semibold tabular flex items-center justify-center border ${
+                    status === 'done'
+                      ? 'bg-accent text-white border-accent'
+                      : status === 'active'
+                      ? 'bg-sun-soft text-accent border-mimi'
+                      : 'bg-paper text-ink-muted border-line'
+                  }`}
+                >
+                  {status === 'done' ? <Check className="w-3.5 h-3.5" strokeWidth={2.5} /> : i + 1}
+                </div>
+              ))}
+            </div>
+            <span className="font-mono text-xs text-ink font-semibold tabular ml-1">
+              {completedSessions}/{totalSessionDots} sesi
+            </span>
           </div>
-          <span className="font-mono text-xs text-ink-muted tabular ml-1">
-            {completedSessions}/{totalSessionDots} sesi
-          </span>
-        </div>
-      </div>
+        }
+      />
 
       {/* Session Completed Next-Step Banner */}
       {sessionCompletedBanner && (
@@ -286,7 +283,7 @@ const FocusTimerPage = () => {
                 cy="100"
                 r={radius}
                 fill="none"
-                stroke="#356854"
+                stroke="#3B5284"
                 strokeWidth="6"
                 strokeDasharray={circumference}
                 strokeDashoffset={strokeDashoffset}

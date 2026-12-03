@@ -1,87 +1,119 @@
 import React, { useState } from 'react';
-import {
-  Check,
-  X,
-  CheckCircle2,
-  ShieldCheck,
-  QrCode,
-  Wallet,
-  Building2,
-  Sparkles,
-} from 'lucide-react';
+import { Check, X, CheckCircle2, Lock, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import plansData from '../mock-data/plans.json';
 import MidtransSnapModal from '../components/payment/MidtransSnapModal';
-import PeekingMimi from '../components/PeekingMimi';
+import PageBanner from '../components/layout/PageBanner';
+import {
+  generateMidtransOrderId,
+  loadMidtransSnapScript,
+  requestMidtransTransaction,
+} from '../utils/midtrans';
 
-const MIDTRANS_CHANNELS = [
-  { label: 'QRIS Instan', icon: QrCode },
-  { label: 'GoPay', icon: Wallet },
-  { label: 'ShopeePay', icon: Wallet },
-  { label: 'DANA', icon: Wallet },
-  { label: 'BCA VA', icon: Building2 },
-  { label: 'Mandiri VA', icon: Building2 },
-  { label: 'BNI VA', icon: Building2 },
+const SUPPORTED_CHANNELS = [
+  'QRIS',
+  'GoPay',
+  'ShopeePay',
+  'DANA',
+  'BCA VA',
+  'Mandiri VA',
+  'BNI VA',
 ];
 
 const PremiumPage = () => {
   const { user, upgradeToPremium, setUser } = useAuth();
   const [selectedPlan, setSelectedPlan] = useState('pro_monthly');
-  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+  const [loadingPlanId, setLoadingPlanId] = useState(null);
+  const [isFallbackModalOpen, setIsFallbackModalOpen] = useState(false);
   const [lastTransaction, setLastTransaction] = useState(null);
+  const [paymentNotice, setPaymentNotice] = useState('');
 
   const plans = plansData.plans;
   const paymentMethods = plansData.paymentMethods;
 
   const activePlanObj = plans.find((p) => p.id === selectedPlan) || plans[1];
 
-  const handleOpenPayment = (planId) => {
-    setSelectedPlan(planId);
-    setIsPaymentModalOpen(true);
-  };
-
   const handlePaymentSuccess = (txInfo) => {
     upgradeToPremium();
     setLastTransaction(txInfo);
+    setPaymentNotice('');
+  };
+
+  /**
+   * Langsung panggil Midtrans Snap resmi jika env key tersedia.
+   * Jika belum dikonfigurasi (mode lokal), tampilkan modal checkout fallback yang bersih.
+   */
+  const handleStartCheckout = async (plan) => {
+    setSelectedPlan(plan.id);
+    setPaymentNotice('');
+    setLoadingPlanId(plan.id);
+
+    const orderId = generateMidtransOrderId(plan.id);
+
+    try {
+      const [snapLoaded, tx] = await Promise.all([
+        loadMidtransSnapScript(),
+        requestMidtransTransaction({
+          orderId,
+          planId: plan.id,
+          planName: plan.name,
+          amount: plan.price,
+          customer: {
+            name: user?.name || 'Mahasiswa TemanKampus',
+            email: user?.email || 'mahasiswa@temankampus.id',
+          },
+        }),
+      ]);
+
+      setLoadingPlanId(null);
+
+      if (tx.mode === 'snap' && tx.token && snapLoaded && window.snap) {
+        window.snap.pay(tx.token, {
+          onSuccess: (result) => {
+            handlePaymentSuccess({
+              orderId: result?.order_id || tx.orderId,
+              method: result?.payment_type || 'Midtrans',
+            });
+          },
+          onPending: (result) => {
+            setPaymentNotice(
+              `Menunggu pembayaran untuk Order ${result?.order_id || tx.orderId}. Selesaikan pembayaran di kanal yang kamu pilih.`
+            );
+          },
+          onError: () => {
+            setPaymentNotice('Pembayaran gagal diproses. Silakan coba lagi.');
+          },
+          onClose: () => {
+            // User menutup popup Snap sebelum membayar
+          },
+        });
+        return;
+      }
+
+      // Fallback bersih saat env key Midtrans belum dipasang
+      setIsFallbackModalOpen(true);
+    } catch {
+      setLoadingPlanId(null);
+      setIsFallbackModalOpen(true);
+    }
   };
 
   const handleResetFree = () => {
     setUser((prev) => ({ ...prev, isPremium: false }));
     setLastTransaction(null);
+    setPaymentNotice('');
   };
 
   return (
     <div className="space-y-8 max-w-6xl mx-auto">
-      {/* Bold Cobalt + Marigold Hero Banner with Peeking Mimi */}
-      <section className="rounded-3xl bg-accent text-white px-6 pt-7 pb-0 sm:px-9 sm:pt-9 overflow-hidden shadow-float relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-          <div className="lg:col-span-7 space-y-3 pb-7 sm:pb-9">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-xs font-semibold text-white">
-              <Sparkles className="w-4 h-4 text-sun" strokeWidth={2} />
-              <span>Tarif khusus mahasiswa · Mulai Rp 7.500 / bulan</span>
-            </div>
-            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em] leading-[1.08]">
-              <span className="text-white">TemanKampus Pro </span>
-              <span className="text-sun">Rp 15.000</span>
-            </h1>
-            <p className="text-base text-white/90 leading-relaxed max-w-2xl">
-              Paket bulanan kini lebih ramah di kantong mahasiswa. Nikmati curhat Mimi AI tanpa batas kuota harian, seluruh suara latar ruang fokus, dan ekspor laporan mood PDF.
-            </p>
-            <div className="pt-1 flex flex-wrap items-center gap-3 text-sm text-white/90">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-sun">
-                <ShieldCheck className="w-4 h-4" strokeWidth={2} />
-                Pembayaran instan via Midtrans
-              </span>
-              <span className="text-white/50">·</span>
-              <span>QRIS, E-Wallet &amp; Virtual Account</span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <PeekingMimi className="w-60 sm:w-72 -mb-2" eyeColor="#0D47C9" />
-          </div>
-        </div>
-      </section>
+      {/* Airy Editorial Pro Hero Banner */}
+      <PageBanner
+        eyebrow="PAKET PRO · MULAI RP 7.500 / BULAN"
+        titleLead="TemanKampus Pro"
+        titleAccent="Rp 15.000"
+        description="Paket bulanan kini lebih ramah di kantong mahasiswa. Nikmati curhat Mimi AI tanpa batas kuota harian, seluruh suara latar ruang fokus, dan ekspor laporan mood PDF."
+        showMimi
+      />
 
       {/* Active Pro Banner */}
       {user?.isPremium && (
@@ -99,7 +131,7 @@ const PremiumPage = () => {
                 Seluruh fitur akademik dan kesehatan mental tersedia tanpa batas kuota.
                 {lastTransaction?.orderId && (
                   <span className="ml-1.5 font-mono text-xs text-accent">
-                    (Midtrans Order: {lastTransaction.orderId})
+                    (Order: {lastTransaction.orderId})
                   </span>
                 )}
               </p>
@@ -114,6 +146,13 @@ const PremiumPage = () => {
         </div>
       )}
 
+      {/* Pending / Error Notice from Midtrans Snap */}
+      {paymentNotice && (
+        <div className="p-4 rounded-2xl bg-sun-soft border border-sun/40 text-sm text-ink">
+          {paymentNotice}
+        </div>
+      )}
+
       {/* Plans Grid */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
         {plans.map((plan) => {
@@ -122,6 +161,7 @@ const PremiumPage = () => {
             (user?.isPremium &&
               (plan.id === 'pro_monthly' || plan.id === 'pro_semester'));
           const isRecommended = plan.id === 'pro_monthly';
+          const isLoading = loadingPlanId === plan.id;
 
           return (
             <div
@@ -197,12 +237,20 @@ const PremiumPage = () => {
                   </button>
                 ) : (
                   <button
-                    onClick={() => handleOpenPayment(plan.id)}
+                    onClick={() => handleStartCheckout(plan)}
+                    disabled={isLoading}
                     className={`w-full h-11 rounded-xl text-sm font-medium ${
                       isRecommended ? 'btn-primary' : 'btn-secondary'
                     }`}
                   >
-                    {plan.ctaText}
+                    {isLoading ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Membuka Midtrans...</span>
+                      </>
+                    ) : (
+                      plan.ctaText
+                    )}
                   </button>
                 )}
               </div>
@@ -211,36 +259,21 @@ const PremiumPage = () => {
         })}
       </section>
 
-      {/* Midtrans Payment Gateway Strip */}
-      <section className="surface-card p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="px-3.5 py-2 rounded-xl bg-[#0F2C4C] text-white inline-flex items-center gap-2 font-semibold text-sm shrink-0">
-              <ShieldCheck className="w-4 h-4 text-[#4ECDC4]" strokeWidth={2} />
-              <span>midtrans</span>
-            </div>
-            <div>
-              <h2 className="text-base font-semibold text-ink">
-                Pembayaran Aman Terintegrasi Midtrans Snap
-              </h2>
-              <p className="text-sm text-ink-secondary">
-                Pilih QRIS, E-Wallet, atau Virtual Account bank favoritmu dengan verifikasi otomatis.
-              </p>
-            </div>
-          </div>
-          <span className="font-mono text-xs px-3 py-1 rounded-full bg-calm-surface border border-calm-border text-accent font-medium self-start sm:self-center shrink-0">
-            Sandbox & Production Ready
+      {/* Clean Minimal Payment Info Bar */}
+      <section className="surface-card px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 text-sm text-ink-secondary">
+          <Lock className="w-4 h-4 text-accent shrink-0" strokeWidth={1.75} />
+          <span>
+            Pembayaran diproses melalui <strong className="text-ink font-semibold">Midtrans Snap</strong>
           </span>
         </div>
-
-        <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-line">
-          {MIDTRANS_CHANNELS.map(({ label, icon: Icon }) => (
+        <div className="flex flex-wrap items-center gap-1.5">
+          {SUPPORTED_CHANNELS.map((ch) => (
             <span
-              key={label}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-paper border border-line text-sm font-medium text-ink"
+              key={ch}
+              className="px-2.5 py-1 rounded-lg bg-paper border border-line text-xs font-medium text-ink-secondary"
             >
-              <Icon className="w-4 h-4 text-accent" strokeWidth={1.75} />
-              {label}
+              {ch}
             </span>
           ))}
         </div>
@@ -280,13 +313,12 @@ const PremiumPage = () => {
         </div>
       </section>
 
-      {/* Midtrans Snap Checkout Modal */}
+      {/* Clean Fallback Checkout Modal (only shown if Midtrans Sandbox env keys are not yet configured) */}
       <MidtransSnapModal
-        isOpen={isPaymentModalOpen}
-        onClose={() => setIsPaymentModalOpen(false)}
+        isOpen={isFallbackModalOpen}
+        onClose={() => setIsFallbackModalOpen(false)}
         plan={activePlanObj}
         paymentMethods={paymentMethods}
-        user={user}
         onPaymentSuccess={handlePaymentSuccess}
       />
     </div>

@@ -12,6 +12,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { usePrivacy } from '../context/PrivacyContext';
 import KucingMascot from '../components/KucingMascot';
+import PeekingMimi from '../components/PeekingMimi';
 
 const AuthPage = () => {
   const navigate = useNavigate();
@@ -135,15 +136,18 @@ const AuthPage = () => {
 
       {/* Main split */}
       <main className="flex-1 max-w-[1000px] w-full mx-auto px-5 sm:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left info */}
-        <div className="lg:col-span-5 space-y-5 hidden lg:block">
-          <KucingMascot pose="happy" size={112} />
-          <h1 className="font-serif text-3xl font-normal tracking-[-0.015em] text-ink leading-tight">
-            Ruang belajar dan jeda untuk mahasiswa Indonesia
-          </h1>
-          <p className="text-sm text-ink-secondary leading-relaxed">
-            Kelola tenggat tugas kuliah, catat mood harian, jaga sesi fokus Pomodoro, dan bercerita bersama Mimi. Kamu juga bisa langsung masuk sebagai tamu anonim tanpa registrasi.
-          </p>
+        {/* Left Clean Editorial Brand Column */}
+        <div className="lg:col-span-5 hidden lg:flex flex-col justify-center space-y-6">
+          <PeekingMimi className="w-44 -mb-2" />
+          <div className="space-y-3">
+            <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] leading-[1.12] text-ink">
+              Ruang belajar dan jeda untuk{' '}
+              <span className="text-accent">mahasiswa Indonesia</span>
+            </h1>
+            <p className="text-base text-ink-secondary leading-relaxed">
+              Kelola tenggat tugas kuliah, catat mood harian, jaga sesi fokus Pomodoro, dan bercerita bersama Mimi. Kamu juga bisa langsung masuk sebagai tamu anonim tanpa registrasi.
+            </p>
+          </div>
         </div>
 
         {/* Right form card */}

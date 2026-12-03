@@ -9,8 +9,8 @@
   }
 
   body {
-    background-color: #FFFBF2;
-    color: #14213D;
+    background-color: #FAF9F6;
+    color: #1E293B;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     font-weight: 400;
     font-size: 16px;
@@ -20,7 +20,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #0D47C9;
+    outline: 2px solid #3B5284;
     outline-offset: 2px;
   }
 }
@@ -44,31 +44,31 @@
 /* Reusable quiet primitives */
 @layer components {
   .surface-card {
-    @apply bg-paper-card border border-line rounded-xl shadow-subtle;
+    @apply bg-paper-card border border-line rounded-2xl shadow-subtle;
   }
 
   .surface-calm {
-    @apply bg-calm-surface border border-calm-border rounded-xl;
+    @apply bg-calm-surface border border-calm-border rounded-2xl;
   }
 
   .surface-inset {
-    @apply bg-paper-raised/70 border border-line rounded-lg;
+    @apply bg-paper-raised/70 border border-line rounded-xl;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-accent text-paper-card text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-accent-hover active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-accent text-paper-card text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-accent-hover active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-paper-raised border border-line text-ink text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-paper-hover active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-paper-raised border border-line text-ink text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-paper-hover active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 h-10 px-3 rounded-lg text-ink-secondary text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-paper-raised hover:text-ink active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 h-10 px-3 rounded-xl text-ink-secondary text-sm font-medium transition-colors duration-150 ease-unslop hover:bg-paper-raised hover:text-ink active:scale-[0.98];
   }
 
   .input-field {
-    @apply w-full h-10 px-3.5 rounded-lg bg-paper-card border border-line-strong text-sm text-ink placeholder:text-ink-muted transition-colors duration-150 ease-unslop focus:outline-none focus:border-accent;
+    @apply w-full h-10 px-3.5 rounded-xl bg-paper-card border border-line-strong text-sm text-ink placeholder:text-ink-muted transition-colors duration-150 ease-unslop focus:outline-none focus:border-accent;
   }
 
   .tabular {
@@ -97,4 +97,97 @@
 
 .animate-enter {
   animation: fadeRise 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Organic subtle micro-motion for Mimi Companion (quiet, tactile, never bouncy) */
+@keyframes mimiBreathe {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes mimiBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes mimiEarTwitch {
+  0%, 88%, 100% {
+    transform: rotate(0deg);
+  }
+  91% {
+    transform: rotate(6deg);
+  }
+  94% {
+    transform: rotate(-2deg);
+  }
+  97% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes mimiTailSway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes mimiSteamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
+.mimi-breathe {
+  animation: mimiBreathe 4.2s ease-in-out infinite;
+}
+
+.mimi-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mimiBlink 5.2s ease-in-out infinite;
+}
+
+.mimi-ear {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: mimiEarTwitch 6.8s ease-in-out infinite;
+}
+
+.mimi-tail {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: mimiTailSway 3.6s ease-in-out infinite;
+}
+
+.mimi-steam {
+  animation: mimiSteamRise 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mimi-breathe,
+  .mimi-blink,
+  .mimi-ear,
+  .mimi-tail,
+  .mimi-steam {
+    animation: none;
+  }
 }

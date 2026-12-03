@@ -35,12 +35,15 @@
   <rect x="378" y="268" width="128" height="36" rx="8" fill="#FCFBF8" stroke="#222926" stroke-width="2"/>
   <rect x="394" y="278" width="54" height="6" rx="3" fill="#356854" fill-opacity="0.4"/>
   <rect x="394" y="290" width="84" height="5" rx="2.5" fill="#222926" fill-opacity="0.18"/>
-  <!-- Sleeping minimalist cat Mimi -->
-  <ellipse cx="540" cy="288" rx="46" ry="24" fill="#F3D6B3" stroke="#222926" stroke-width="2.2"/>
-  <circle cx="516" cy="276" r="18" fill="#F3D6B3" stroke="#222926" stroke-width="2.2"/>
-  <polygon points="502,265 508,248 518,260" fill="#F3D6B3" stroke="#222926" stroke-width="2"/>
-  <polygon points="518,260 528,248 532,265" fill="#F3D6B3" stroke="#222926" stroke-width="2"/>
-  <path d="M509 277 Q513 280 517 277" stroke="#222926" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M520 277 Q524 280 528 277" stroke="#222926" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M582 288 C596 286, 602 276, 594 270" stroke="#222926" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <!-- Sleeping minimalist ginger cat Mimi -->
+  <ellipse cx="540" cy="288" rx="46" ry="24" fill="#F2994A" stroke="#1E293B" stroke-width="2.2"/>
+  <circle cx="516" cy="276" r="18" fill="#F2994A" stroke="#1E293B" stroke-width="2.2"/>
+  <polygon points="502,265 508,248 518,260" fill="#F2994A" stroke="#1E293B" stroke-width="2"/>
+  <polygon points="518,260 528,248 532,265" fill="#F2994A" stroke="#1E293B" stroke-width="2"/>
+  <line x1="516" y1="262" x2="516" y2="269" stroke="#D46F27" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="511" y1="263" x2="512" y2="269" stroke="#D46F27" stroke-width="2" stroke-linecap="round"/>
+  <line x1="521" y1="263" x2="520" y2="269" stroke="#D46F27" stroke-width="2" stroke-linecap="round"/>
+  <path d="M509 277 Q513 280 517 277" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M520 277 Q524 280 528 277" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M582 288 C596 286, 602 276, 594 270" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 </svg>

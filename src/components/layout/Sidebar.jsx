@@ -41,10 +41,10 @@ const Sidebar = () => {
         key={item.to}
         to={item.to}
         className={({ isActive }) =>
-          `h-9 px-3 rounded-lg flex items-center gap-2.5 text-sm transition-colors duration-150 ease-unslop ${
+          `h-9 px-3 rounded-xl flex items-center gap-2.5 text-sm transition-colors duration-150 ease-unslop ${
             isActive
               ? 'bg-paper-card text-ink font-medium border border-line shadow-subtle'
-              : 'text-ink-secondary hover:bg-paper-raised hover:text-ink border border-transparent'
+              : 'text-ink-secondary hover:bg-paper-raised/80 hover:text-ink border border-transparent'
           }`
         }
       >
@@ -69,37 +69,37 @@ const Sidebar = () => {
   return (
     <aside className="hidden lg:flex w-[256px] h-screen flex-col justify-between p-4 sticky top-0 shrink-0 bg-paper-sidebar border-r border-line select-none">
       <div>
-        {/* Brand */}
+        {/* Quiet Brand Row */}
         <Link
           to="/"
           title="Kembali ke halaman utama TemanKampus"
           aria-label="TemanKampus — Kembali ke halaman utama"
-          className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-paper-raised transition-colors duration-150"
+          className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl hover:bg-paper-raised/80 transition-colors duration-150"
         >
           <KucingMascot pose="mark" size={32} className="shrink-0" />
           <div className="min-w-0">
-            <span className="text-[15px] font-semibold text-ink tracking-[-0.01em] block leading-tight">
+            <span className="font-display text-lg font-semibold text-ink tracking-[-0.01em] block leading-tight">
               TemanKampus
             </span>
-            <span className="text-xs text-ink-muted block leading-tight mt-0.5">
-              Teman cerita & ritme kuliah
+            <span className="text-xs text-ink-muted block leading-tight">
+              Pendamping kuliah
             </span>
           </div>
         </Link>
 
-        {/* Grouped Navigation (Mental Health First) */}
+        {/* Grouped Navigation (4px grid: 24px above label, 8px below) */}
         <nav aria-label="Navigasi utama" className="mt-6">
-          <p className="px-3 mb-2 text-xs font-medium text-ink-muted">Ruang Tenang</p>
+          <p className="px-3 mb-2 text-xs font-medium text-ink-muted">Ruang tenang</p>
           <div className="space-y-1">{calmNav.map(renderLink)}</div>
 
-          <p className="px-3 mt-6 mb-2 text-xs font-medium text-ink-muted">Ritme Kuliah</p>
+          <p className="px-3 mt-6 mb-2 text-xs font-medium text-ink-muted">Ritme kuliah</p>
           <div className="space-y-1">{studyNav.map(renderLink)}</div>
         </nav>
       </div>
 
-      {/* Bottom: Gentle note + Account & Pro link */}
+      {/* Bottom: Quiet Note + Account & Pro link */}
       <div className="space-y-3 pt-4 border-t border-line">
-        <div className="px-3 py-2.5 rounded-lg bg-calm-surface/80 border border-calm-border">
+        <div className="px-3 py-2.5 rounded-xl bg-paper-card/70 border border-line">
           <p className="text-xs text-ink-secondary leading-relaxed">
             Pelan-pelan saja hari ini. Istirahat juga bagian dari prosesmu bertahan.
           </p>
@@ -107,7 +107,7 @@ const Sidebar = () => {
 
         <Link
           to="/premium"
-          className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-paper-raised transition-colors duration-150 group"
+          className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-paper-raised/80 transition-colors duration-150 group"
         >
           <div className="w-8 h-8 rounded-lg bg-accent text-paper-card font-mono text-xs font-medium flex items-center justify-center shrink-0">
             {user?.avatar || 'TK'}

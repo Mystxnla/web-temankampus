@@ -132,10 +132,12 @@ const Topbar = ({ onOpenHelp, onOpenPrivacy }) => {
         >
           <KucingMascot pose="mark" size={28} />
         </Link>
-        <div className="flex items-baseline gap-2.5 min-w-0">
-          <span className="text-sm font-medium text-ink truncate">{routeInfo.title}</span>
+        <div className="flex items-center gap-2 min-w-0 text-sm">
+          <span className="hidden sm:inline text-ink-muted">TemanKampus</span>
+          <span className="hidden sm:inline text-ink-muted/50">/</span>
+          <span className="font-medium text-ink truncate">{routeInfo.title}</span>
           {routeInfo.hint && (
-            <span className="hidden md:inline text-xs text-ink-muted truncate">
+            <span className="hidden lg:inline text-xs text-ink-muted truncate">
               · {routeInfo.hint}
             </span>
           )}
